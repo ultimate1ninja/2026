@@ -1,201 +1,253 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Complete Happy New Year Fireworks</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Halden Architects</title>
+<meta name="description" content="Oslo and Copenhagen architecture studio. Houses, chapels and quiet civic rooms in concrete, timber and stone.">
+<meta name="theme-color" content="#F3F0EA">
+<link rel="canonical" href="https://example.com/">
+<meta property="og:title" content="Halden Architects">
+<meta property="og:description" content="Buildings that belong to the land.">
+<meta property="og:image" content="https://www.draftly.space/preset-sites/halden/media/hero-still.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><path fill='%234E5B3C' d='M0 8 4 1l4 7z'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,wght@1,400&display=swap">
 <style>
-* {margin:0; padding:0; box-sizing:border-box;}
-body {
-    background: radial-gradient(circle at center, #0a0a2a 0%, #000 100%);
-    color:white; font-family:Arial,sans-serif;
-    overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center;
-}
-.container {position:relative; width:100%; height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:10; overflow:hidden;}
-.title {position:absolute; top:20px; text-align:center; z-index:20; width:100%;}
-.title h1 {
-    font-size:2.5rem;
-    margin-bottom:10px;
-    background: linear-gradient(45deg, #FFD700, #FF8C00, #FF1493, #00BFFF);
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-    text-shadow:0 0 10px rgba(255,255,255,0.3);
-    animation: glow 2s ease-in-out infinite alternate;
-}
-.message-container {
-    position:relative; width:90%; max-width:1200px; height:300px; display:flex; justify-content:center; align-items:center; margin-top:50px; z-index:15;
-}
-.message {display:flex; justify-content:center; flex-wrap:wrap; gap:15px; perspective:1000px;}
-.letter-box {
-    width:70px; height:90px; position:relative; margin:5px; display:flex; align-items:center; justify-content:center;
-    font-size:3.5rem; font-weight:bold; color:transparent; opacity:0; transform:translateY(100px) scale(0.5);
-    transition:all 0.7s cubic-bezier(0.68,-0.55,0.27,1.55); z-index:5; border-radius:10px;
-}
-.letter {position:absolute; font-size:3.5rem; font-weight:900; z-index:10; text-shadow:0 0 10px currentColor; font-family:'Impact','Arial Black',sans-serif;}
-.letter-h {color:#FF0000;} .letter-a {color:#FF8C00;} .letter-p {color:#FFD700;} .letter-y {color:#32CD32;}
-.letter-n {color:#00BFFF;} .letter-e {color:#8A2BE2;} .letter-w {color:#FF1493;} .letter-r {color:#00CED1;}
-.letter-p,.letter-r {animation: missingLetterGlow 1.5s ease-in-out infinite alternate;}
-.controls {position:absolute; bottom:30px; display:flex; gap:20px; z-index:20;}
-button {
-    background: rgba(0,0,0,0.7); color:white; border:none; padding:15px 25px; border-radius:50px; font-size:1.1rem; cursor:pointer;
-    transition:all 0.3s ease; display:flex; align-items:center; gap:10px; box-shadow:0 5px 15px rgba(0,0,0,0.5); border:2px solid transparent;
-}
-button:hover {transform:translateY(-5px); box-shadow:0 10px 20px rgba(0,0,0,0.7);}
-#startBtn {background: linear-gradient(45deg,#FF8C00,#FF4500); border-color:#FFD700;}
-#resetBtn {background: linear-gradient(45deg,#00BFFF,#1E90FF); border-color:#00FFFF;}
-#debugBtn {background: linear-gradient(45deg,#32CD32,#228B22); border-color:#7CFC00;}
-.instructions {
-    position:absolute; bottom:100px; text-align:center; background:rgba(0,0,0,0.6); padding:15px; border-radius:10px; max-width:500px;
-    font-size:0.9rem; line-height:1.5; border:1px solid #00BFFF; z-index:20;
-}
-.instructions h3 {color:#FFD700; margin-bottom:10px; display:flex; align-items:center; justify-content:center; gap:8px;}
-.firework, .particle {position:absolute; pointer-events:none; z-index:2;}
-.firework-trail {position:absolute; width:3px; height:20px; background:linear-gradient(to top, transparent, gold); transform-origin:bottom; pointer-events:none; z-index:1;}
-.countdown {
-    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
-    font-size:8rem; font-weight:bold; color:#FFD700; text-shadow:0 0 30px #FFD700; opacity:0; z-index:25; pointer-events:none;
-}
-.letter-counter {position:absolute; top:30px; right:30px; background:rgba(0,0,0,0.7); padding:10px 20px; border-radius:10px; border:1px solid #00BFFF; z-index:20; font-size:1.2rem;}
-.letter-counter span {color:#FFD700; font-weight:bold;}
-@keyframes glow {from {text-shadow:0 0 10px #fff,0 0 20px #fff,0 0 30px #FFD700,0 0 40px #FFD700;} to {text-shadow:0 0 20px #fff,0 0 30px #FF8C00,0 0 40px #FF8C00,0 0 50px #FF8C00;}}
-@keyframes missingLetterGlow {0%,100% {text-shadow:0 0 15px currentColor,0 0 30px currentColor,0 0 45px currentColor; transform:scale(1);} 50% {text-shadow:0 0 25px currentColor,0 0 50px currentColor,0 0 75px currentColor; transform:scale(1.1);}}
-@keyframes countdownPulse {0%{transform:translate(-50%,-50%) scale(1); opacity:1;} 50%{transform:translate(-50%,-50%) scale(1.2); opacity:1;} 100%{transform:translate(-50%,-50%) scale(0.5); opacity:0;}}
-@keyframes letterPop {0%{transform:scale(0) rotate(-180deg); opacity:0;} 70%{transform:scale(1.2) rotate(10deg); opacity:1;} 100%{transform:scale(1) rotate(0deg); opacity:1;}}
-@keyframes float {0%,100%{transform:translateY(0);} 50%{transform:translateY(-20px);}}
-@media(max-width:768px){.letter-box{width:50px;height:70px;font-size:2.5rem;}.letter{font-size:2.5rem;}.message{gap:10px;}.controls{flex-direction:column; gap:10px;}.instructions{bottom:150px; max-width:90%;}.letter-counter{top:80px; right:10px; font-size:1rem;}}
+:root{--bg:#F3F0EA;--fg:#1C1C1A;--paper:#F3F0EA;--charcoal:#1C1C1A;--concrete:#B9B4AC;--moss:#4E5B3C;--gold:#E2B66E;--accent:#4E5B3C;--pill-bg:#1C1C1A;--pill-fg:#F3F0EA;
+--font-display:'Inter',system-ui,sans-serif;--font-text:'Inter',system-ui,sans-serif;--font-serif:'Newsreader','Times New Roman',serif;--gap:clamp(1rem,3vw,2.5rem);--space:clamp(4rem,10vw,9rem)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{background:var(--bg);color:var(--fg);font:1rem/1.6 var(--font-text);overflow-x:hidden}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;line-height:1.05;letter-spacing:-.035em;margin-bottom:var(--gap)}
+h1{font-size:clamp(3rem,9vw,8rem)}h2{font-size:clamp(2.1rem,5vw,4.5rem)}h3{font-size:1.25rem;margin:var(--gap) 0 .25rem}
+em{font-family:var(--font-serif);font-weight:400}p{max-width:60ch;margin-bottom:1rem}a{color:inherit}
+img,video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.skip{position:absolute;top:-5rem;z-index:9;background:var(--bg);padding:.75rem}.skip:focus{top:0}
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:env(safe-area-inset-top) var(--gap) 0;background:var(--bg);border-bottom:1px solid var(--concrete)}
+header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:.9rem}nav{display:flex;gap:var(--gap)}.logo{font-weight:500;letter-spacing:.2em}
+.wrap{max-width:90rem;margin:auto;padding:var(--space) var(--gap) 0}
+.hero{position:relative;min-height:100dvh;display:flex;align-items:flex-end;color:var(--paper);background:var(--charcoal)}
+.hero video{position:absolute;inset:0;height:100%;aspect-ratio:auto;opacity:.65}
+.hero .wrap{position:relative;width:100%;padding-bottom:var(--space)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 1.5rem;border:1px solid var(--pill-bg);border-radius:99px;background:var(--pill-bg);color:var(--pill-fg);font:inherit;text-decoration:none;cursor:pointer;transition:transform .2s,opacity .2s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:none;opacity:.8}.btn:disabled{opacity:.4;cursor:default}
+.hero .btn{background:var(--paper);border-color:var(--paper);color:var(--charcoal)}.hero .ghost{background:transparent;color:var(--paper)}
+.hero{overflow:hidden;touch-action:pan-y;--r:0px;--x:65%;--y:40%;--R:clamp(90px,13vw,190px)}
+.hero.on{--r:var(--R)}
+.hero .lens{position:absolute;inset:0;height:100%;aspect-ratio:auto;clip-path:circle(var(--r) at var(--x) var(--y));pointer-events:none}
+.ring{position:absolute;left:0;top:0;width:calc(var(--R)*2);height:calc(var(--R)*2);border:1px solid var(--gold);border-radius:50%;pointer-events:none;opacity:0}
+.hero.on .ring{opacity:1}.hero .wrap{text-shadow:0 1px 12px var(--charcoal)}.hero .btn{text-shadow:none}
+.cap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;max-width:none;margin-top:.75rem;font-size:.85rem}.touch{display:none}
+figcaption{font-size:.85rem;margin-top:.5rem}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);list-style:none;margin:var(--gap) 0;border-top:1px solid var(--concrete);padding-top:1rem}
+.stats b{display:block;font-size:clamp(3rem,8vw,6rem);font-weight:400}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:var(--space);align-items:center}.split figure img,.split figure video{aspect-ratio:4/5}
+ol{padding-left:1.25rem}dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem var(--gap);margin-top:var(--gap)}dt{font-weight:500}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:min(75%,42rem);gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px;margin-bottom:var(--space)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr));gap:var(--gap);margin-bottom:var(--space)}
+.card{scroll-snap-align:start;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;overflow:hidden}
+.card img{transition:transform .5s ease-out}.card:hover img{transform:scale(1.03)}.card span{display:block;padding-top:.5rem}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:var(--gap)}.filters [aria-pressed=false]{background:transparent;color:var(--fg)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:.9rem}th,td{padding:.75rem .5rem .75rem 0;border-bottom:1px solid var(--concrete)}
+tbody tr{cursor:pointer}tbody tr:hover{color:var(--moss)}td button{border:0;background:none;color:inherit;font:inherit;min-height:44px;cursor:pointer;text-align:left}
+form{display:grid;gap:1rem;max-width:36rem;margin-bottom:var(--gap)}label{display:grid;gap:.25rem}
+input,textarea{font:inherit;min-height:48px;padding:.6rem;background:transparent;border:0;border-bottom:1px solid var(--fg);color:var(--fg)}
+[aria-invalid=true]{border-bottom:3px solid var(--moss)}.err{color:var(--moss);font-size:.85rem}form .btn{justify-self:start}
+dialog{margin:auto;width:min(94vw,50rem);max-height:90dvh;padding:var(--gap);border:0;background:var(--bg);color:var(--fg)}dialog::backdrop{background:var(--charcoal);opacity:.8}dialog dl{margin-bottom:var(--gap)}
+address{font-style:normal}footer{display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--gap);padding-bottom:calc(var(--gap) + env(safe-area-inset-bottom))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:700px){.split,footer{grid-template-columns:1fr}.row{grid-template-columns:1fr}.logo{letter-spacing:.1em}nav{gap:.9rem}}
+@media(pointer:coarse){.fine{display:none}.touch{display:inline}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="container">
-    <div class="title">
-        <h1><i class="fas fa-fireworks"></i> Complete Happy New Year Fireworks</h1>
-        <p>All letters included!</p>
-    </div>
-    <div class="letter-counter">Letters displayed: <span id="letterCount">0</span>/14</div>
-    <div class="message-container"><div class="message" id="message"></div></div>
-    <div class="countdown" id="countdown">3</div>
-    <div class="instructions">
-        <h3><i class="fas fa-info-circle"></i> Complete Message: "HAPPY NEW YEAR"</h3>
-        <p>14 letters total: H A P P Y (space) N E W (space) Y E A R</p>
-    </div>
-    <div class="controls">
-        <button id="startBtn"><i class="fas fa-play"></i> Start Fireworks</button>
-        <button id="debugBtn"><i class="fas fa-search"></i> Show All Letters</button>
-        <button id="resetBtn"><i class="fas fa-redo"></i> Reset</button>
-    </div>
-</div>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="logo" href="#top">HALDEN</a><nav><a href="#projects">Projects</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav></header>
+<main id="main">
+<section class="hero" id="top">
+<video muted loop playsinline preload="metadata" poster="https://www.draftly.space/preset-sites/halden/media/hero-still.jpg" src="https://www.draftly.space/preset-sites/halden/media/hero.mp4"></video>
+<img class="lens" src="https://www.draftly.space/preset-sites/halden/media/blueprint.jpg" alt=""><i class="ring" aria-hidden="true"></i>
+<div class="wrap">
+<p>Halden Architects — Oslo / Copenhagen — est. 2009</p>
+<h1>Buildings that<br>belong<br><em>to the land.</em></h1>
+<p>Houses, chapels and quiet civic rooms in concrete, timber and stone. Drawn slowly, built to last a hundred winters.</p>
+<p><a class="btn" href="#projects">View projects</a> <a class="btn ghost" href="#brief">Start a project</a></p>
+<p class="cap"><span>Fig. 01 — Slope House, Nordmarka, 2020</span><span>59.9139° N 10.7522° E</span></p>
+<p class="cap" tabindex="0" id="lenskey" aria-label="Arrow keys move the drawing lens"><span class="fine">Move across the house to read the drawing</span><span class="touch">Drag across the house to read the drawing</span></p>
+</div></section>
 
+<section class="wrap">
+<ul class="row"><li>Passive House certified</li><li>Certified Nordic timber</li><li>Fixed-fee design stage</li></ul>
+</section>
+
+<section class="wrap split">
+<div><p>The practice</p><h2>We begin with the slope, the light and the trees. The building comes <em>last.</em></h2>
+<h3>Site first</h3><p>Months of walking the land before the first line is drawn.</p>
+<h3>Honest materials</h3><p>Concrete, timber and stone, left to age in the open.</p>
+<h3>Built to be repaired</h3><p>Every junction detailed so a carpenter can mend it in 2090.</p></div>
+<figure><img loading="lazy" src="https://www.draftly.space/preset-sites/halden/media/hero-still.jpg" alt="Slope House seen from below"><figcaption>Slope House from the lower path</figcaption></figure>
+</section>
+
+<section class="wrap"><p>In numbers</p><h2>Sixteen years of building <em>less, better.</em></h2>
+<div class="row stats">
+<div><b>16</b><h3>Years</h3><p>In practice since 2009, from one table to two studios.</p></div>
+<div><b>140</b><h3>Projects</h3><p>Built across Norway, Sweden and Denmark. None demolished.</p></div>
+<div><h3>Awards</h3><p>For timber, concrete, landscape and the way they meet.</p></div>
+</div></section>
+
+<section class="wrap split" id="studio">
+<div><p>The studio</p><h2>Eighteen people, one long table and a <em>lot</em> of cardboard.</h2>
+<ul class="row"><li><b>18</b> Architects and makers</li><li><b>2</b> Studios, one table</li><li><b>1</b> Where every idea is tested</li></ul>
+<a class="btn" href="#contact">Meet the studio</a></div>
+<figure><video muted loop playsinline preload="metadata" poster="https://www.draftly.space/preset-sites/halden/media/studio-table.jpg" src="https://www.draftly.space/preset-sites/halden/media/studio.mp4"></video><figcaption>Tuesday review, Oslo studio</figcaption></figure>
+</section>
+
+<section class="wrap split"><div><p>Process</p><h2>Four steps, <em>no surprises.</em></h2><p>The same method on a 64 m² chapel and a 500 m² house.</p>
+<ol>
+<li><h3>Read the site</h3><small>3–4 weeks</small><p>We walk the land in every light. Slope, wind, trees, the line of the horizon. Nothing is drawn until we know where the December sun will sit.</p></li>
+<li><h3>Draw and model</h3><small>2–3 months</small><p>Sketches, then cardboard, then balsa. We test every idea at 1:50 on the table before it earns a drawing.</p></li>
+<li><h3>Detail and permit</h3><small>3–5 months</small><p>Joints, thresholds, the way rain leaves the roof. We detail with the builders in the room, so the drawings can be built as drawn.</p></li>
+<li><h3>Build and stay</h3><small>12–18 months</small><p>A senior architect is on site every week until the last shutter is struck and the first fire is lit.</p></li>
+</ol></div>
+<figure><img loading="lazy" src="https://www.draftly.space/preset-sites/halden/media/process-hands.jpg" alt="Hands sanding an architectural model"><figcaption>Sanding the 1:50 model, Oslo</figcaption></figure></section>
+
+<section class="wrap split"><figure><img loading="lazy" src="https://www.draftly.space/preset-sites/halden/media/materials.jpg" alt="Material samples"></figure>
+<div><p>Material library</p><h2>Six materials. Every project <em>starts</em> here.</h2>
+<p>Before we draw a wall we choose what it is made of. The library is a drawer of samples that travels to every site, so the client can hold the building in one hand.</p>
+<dl><dt>Board-formed concrete</dt><dd>Cast against rough spruce boards</dd><dt>Oiled oak</dt><dd>Floors, benches, joinery</dd><dt>Brushed brass</dt><dd>Handles, thresholds, one light</dd><dt>Charred larch</dt><dd>Shou sugi ban, no paint, no maintenance</dd><dt>Moss linen</dt><dd>Curtains the colour of the forest floor</dd><dt>Nordic timber</dt><dd>Local, felled within 30 km</dd></dl></div></section>
+
+<section id="projects" class="wrap"><p>Selected work</p><h2>Four buildings, <em>one</em> idea.</h2><p>Four of 140. Scroll sideways. <a href="#all">All projects</a></p>
+<div class="strip" id="selected" tabindex="0" aria-label="Selected work"></div>
+<div id="all"><h2>All projects</h2><div class="filters" id="filters"></div><p class="sr" aria-live="polite" id="count"></p>
+<div class="grid" id="grid"></div>
+<div class="scroll"><table><thead><tr><th>Project<th>Location<th>Programme<th>Area</tr></thead><tbody id="index">
+<tr data-img="hero-still"><td>SlopeHouse<td>Nordmarka, NO<td>House<td>410 m²
+<tr data-img="project-coast"><td>Harbour Boathouse<td>Tjøme, NO<td>Civic<td>120 m²
+<tr data-img="project-interior"><td>Cedar Sauna<td>Hvaler, NO<td>Landscape<td>36 m²
+<tr data-img="forest-house"><td>Lake Studio<td>Mjøsa, NO<td>House<td>95 m²
+<tr data-img="project-courtyard"><td>Quarry Garden<td>Fredrikstad, NO<td>Landscape<td>2,400 m²
+<tr data-img="project-interior"><td>Reading Room<td>Malmö, SE<td>Civic<td>210 m²
+<tr data-img="forest-house"><td>Ridge House<td>Vestfold, NO<td>House<td>340 m²
+<tr data-img="project-chapel"><td>Fjord Pavilion<td>Hardanger, NO<td>Civic<td>80 m²
+</tbody></table></div></div></section>
+
+<section class="wrap" id="contact"><h2>Have a site?<br><em>Let us walk it.</em></h2>
+<p>Tell us where it is and what you imagine. A partner replies within two working days, and the first conversation is always free.</p>
+<form novalidate>
+<label>Where is the site?<input name="site" required></label><label>Email<input name="email" type="email" required></label>
+<button class="btn">Request a call</button><p role="status"></p></form>
+<p>Prefer to write more? <a href="#brief">Use the full brief.</a></p></section>
+
+<section class="wrap" id="brief"><h2>Tell us about your <em>site.</em></h2>
+<form novalidate>
+<label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label>
+<label>Where is the site?<input name="site" required></label><label>What do you imagine?<textarea name="message" rows="5" required></textarea></label>
+<button class="btn">Request a call</button><p role="status"></p></form></section>
+</main>
+<dialog id="detail" aria-labelledby="dt"><img alt=""><h2 id="dt"></h2><dl></dl><form method="dialog"><button class="btn">Close</button></form></dialog>
+<footer class="wrap"><p>Halden Architects.Buildings that belong to the land.</p>
+<address>Oslo<br>Fabrikkveien 12<br>0555 Oslo, Norway</address><address>Copenhagen<br>Refshaleøen 41<br>1432 Copenhagen K, Denmark</address>
+<p>© 2026 Halden Architects AS. All rights reserved.</p></footer>
 <script>
-const messageContainer = document.getElementById('message');
-const startBtn = document.getElementById('startBtn');
-const debugBtn = document.getElementById('debugBtn');
-const resetBtn = document.getElementById('resetBtn');
-const countdownEl = document.getElementById('countdown');
-const letterCountEl = document.getElementById('letterCount');
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const media = n => `https://www.draftly.space/preset-sites/halden/media/${n}.jpg`;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const letterData = [
-    {char:'H', color:'#FF0000'},
-    {char:'A', color:'#FF8C00'},
-    {char:'P', color:'#FFD700'},
-    {char:'P', color:'#FFFF00'},
-    {char:'Y', color:'#32CD32'},
-    {char:' ', color:'transparent'},
-    {char:'N', color:'#00BFFF'},
-    {char:'E', color:'#8A2BE2'},
-    {char:'W', color:'#FF1493'},
-    {char:' ', color:'transparent'},
-    {char:'Y', color:'#32CD32'},
-    {char:'E', color:'#8A2BE2'},
-    {char:'A', color:'#FF8C00'},
-    {char:'R', color:'#00CED1'}
-];
+// Videos play only while on screen
+const io = new IntersectionObserver(es => es.forEach(e =>
+  e.isIntersecting && !still ? e.target.play().catch(() => {}) : e.target.pause()));
+$$('video').forEach(v => { v.muted = true; io.observe(v); });
+document.addEventListener('visibilitychange', () => $$('video').forEach(v => {
+  io.unobserve(v); if (document.hidden) v.pause(); else io.observe(v);
+}));
 
-let letterElements = [];
-let isAnimating = false;
-
-function initLetters(){
-    messageContainer.innerHTML=''; letterElements=[];
-    letterData.forEach((letterObj,i)=>{
-        const box=document.createElement('div'); box.className='letter-box'; box.id='letter-'+i;
-        const letter=document.createElement('div');
-        if(letterObj.char===' '){letter.innerHTML='&nbsp;&nbsp;'; letter.style.color='transparent'; box.style.width='40px';}
-        else{letter.className='letter letter-'+letterObj.char.toLowerCase(); letter.textContent=letterObj.char; letter.style.color=letterObj.color;}
-        box.appendChild(letter); messageContainer.appendChild(box); letterElements.push({box,element:letter,data:letterObj});
-    });
-    updateLetterCount();
+// Hero lens: a circle that follows the pointer and shows the drawing under the house
+const hero = $('.hero'), ring = $('.ring');
+let x = 0, y = 0;
+function lens(nx, ny) {
+  x = nx; y = ny;
+  hero.style.setProperty('--x', x + 'px'); hero.style.setProperty('--y', y + 'px');
+  hero.classList.add('on');
+  const r = ring.offsetWidth / 2;
+  ring.style.transform = `translate(${x - r}px, ${y - r}px)`;
 }
+const point = e => { const b = hero.getBoundingClientRect(); lens(e.clientX - b.left, e.clientY - b.top); };
+hero.addEventListener('pointermove', point);
+hero.addEventListener('pointerdown', point);
+hero.addEventListener('pointerleave', e => e.pointerType === 'mouse' && hero.classList.remove('on'));
+const home = () => lens(hero.clientWidth * .65, hero.clientHeight * .35);
+if (matchMedia('(pointer: coarse)').matches) home(); // visible without hover
+$('#lenskey').onfocus = home;
+$('#lenskey').onkeydown = e => {
+  const d = { ArrowLeft: [-30, 0], ArrowRight: [30, 0], ArrowUp: [0, -30], ArrowDown: [0, 30] }[e.key];
+  if (d) { e.preventDefault(); lens(x + d[0], y + d[1]); }
+};
 
-function updateLetterCount(){
-    const visible=letterElements.filter(item=>item.box.style.opacity==='1'||item.box.style.opacity==='').length;
-    letterCountEl.textContent=visible;
+// Projects: the index table is the single source of data
+const projects = $$('#index tr').map(tr => {
+  const [name, location, type, area] = $$('td', tr).map(td => td.textContent.trim());
+  return { tr, name, location, type, area, img: media(tr.dataset.img) };
+});
+const dialog = $('#detail');
+function open(p) {
+  $('img', dialog).src = p.img; $('img', dialog).alt = p.name;
+  $('h2', dialog).textContent = p.name;
+  $('dl', dialog).innerHTML = `<dt>Location</dt><dd>${p.location}</dd><dt>Programme</dt><dd>${p.type}</dd><dt>Area</dt><dd>${p.area}</dd>`;
+  dialog.showModal();
 }
+dialog.onclick = e => e.target === dialog && dialog.close();
 
-function createFirework(x,y,color,letterIndex=null){
-    const particleCount=70; const explosionRadius=90;
-    for(let i=0;i<particleCount;i++){
-        const particle=document.createElement('div');
-        particle.className='particle';
-        particle.style.borderRadius='50%'; particle.style.backgroundColor=color; particle.style.boxShadow=`0 0 10px ${color}`;
-        particle.style.left=`${x}px`; particle.style.top=`${y}px`;
-        const size=Math.random()*8+2; particle.style.width=`${size}px`; particle.style.height=`${size}px`;
-        const angle=Math.random()*Math.PI*2; const distance=Math.random()*explosionRadius; const duration=800+Math.random()*1200;
-        const targetX=x+Math.cos(angle)*distance; const targetY=y+Math.sin(angle)*distance;
-        const anim=particle.animate([{transform:`translate(0,0) scale(1)`,opacity:1},{transform:`translate(${targetX-x}px,${targetY-y}px) scale(0.1)`,opacity:0}],{duration:duration,easing:'cubic-bezier(0.1,0.8,0.2,1)'});
-        anim.onfinish=()=>particle.remove();
-    }
-    if(letterIndex!==null) setTimeout(()=>revealLetter(letterIndex),300);
+function card(p) {
+  const b = document.createElement('button');
+  b.className = 'card';
+  b.innerHTML = `<img loading="lazy" src="${p.img}" alt=""><span>${p.name}<br>${p.location} · ${p.type} · ${p.area}</span>`;
+  b.onclick = () => open(p);
+  return b;
 }
+projects.forEach(p => {
+  const cell = p.tr.cells[0], b = document.createElement('button');
+  b.textContent = p.name; cell.replaceChildren(b);
+  p.tr.onclick = () => open(p);
+});
+$('#selected').append(...projects.slice(0, 4).map(card));
 
-function revealLetter(index){
-    const item=letterElements[index]; const box=item.box; const letter=item.element;
-    if(item.data.char===' '){box.style.opacity='1'; box.style.transform='translateY(0) scale(1)'; updateLetterCount(); return;}
-    box.style.animation='letterPop 0.6s ease-out forwards';
-    box.style.opacity='1'; box.style.transform='translateY(0) scale(1)';
-    updateLetterCount();
+function filter(type) {
+  const shown = projects.filter(p => type === 'All' || p.type === type);
+  $('#grid').replaceChildren(...shown.map(card));
+  projects.forEach(p => p.tr.hidden = !shown.includes(p));
+  $$('#filters button').forEach(b => b.setAttribute('aria-pressed', b.textContent === type));
+  $('#count').textContent = `${shown.length} projects shown`;
 }
+['All', 'House', 'Civic', 'Landscape'].forEach(t => {
+  const b = document.createElement('button');
+  b.className = 'btn'; b.textContent = t; b.onclick = () => filter(t);
+  $('#filters').append(b);
+});
+filter('All');
 
-async function startFireworks(){
-    if(isAnimating) return; isAnimating=true; startBtn.disabled=true; debugBtn.disabled=true;
-    await showCountdown();
-    for(let i=0;i<letterElements.length;i++){
-        const item=letterElements[i]; 
-        const rect=item.box.getBoundingClientRect();
-        const x=rect.left+rect.width/2; const y=rect.top+rect.height/2;
-        setTimeout(()=>{if(item.data.char===' ') revealLetter(i); else createFirework(x,y,item.data.color,i);},i*400);
-    }
-    setTimeout(()=>{isAnimating=false; startBtn.disabled=false; debugBtn.disabled=false;},letterElements.length*400+3000);
+// Forms: validate on blur and submit. Nothing is sent until an endpoint is added.
+function check(field) {
+  const bad = !field.value.trim() || !field.validity.valid;
+  let msg = field.parentElement.querySelector('.err');
+  if (!msg) { msg = document.createElement('span'); msg.className = 'err'; msg.setAttribute('aria-live', 'polite'); field.after(msg); }
+  msg.textContent = !bad ? '' : field.type === 'email' ? 'Enter an email such as name@example.com.' : 'Fill in this field.';
+  field.setAttribute('aria-invalid', bad);
+  return !bad;
 }
-
-function showAllLetters(){
-    letterElements.forEach(item=>{item.box.style.opacity='1'; item.box.style.transform='translateY(0) scale(1)'; item.box.style.animation='letterPop 0.5s ease-out forwards';});
-    updateLetterCount();
-}
-
-function resetAnimation(){
-    letterElements.forEach(item=>{item.box.style.opacity='0'; item.box.style.transform='translateY(100px) scale(0.5)'; item.box.style.animation='none'; item.element.style.animation='none';});
-    document.querySelectorAll('.particle,.firework-trail').forEach(p=>p.remove());
-    countdownEl.style.opacity='0'; isAnimating=false; startBtn.disabled=false; debugBtn.disabled=false;
-    updateLetterCount();
-}
-
-function showCountdown(){
-    return new Promise(resolve=>{
-        countdownEl.style.opacity='1'; countdownEl.textContent='3'; let count=3;
-        const interval=setInterval(()=>{
-            count--; if(count>0){countdownEl.textContent=count; countdownEl.style.animation='none'; setTimeout(()=>countdownEl.style.animation='countdownPulse 1s ease-in-out',10);}
-            else{clearInterval(interval); countdownEl.textContent='GO!'; countdownEl.style.animation='countdownPulse 1s ease-in-out'; setTimeout(()=>{countdownEl.style.opacity='0'; resolve();},1000);}
-        },1000);
-    });
-}
-
-function init(){
-    initLetters();
-    startBtn.addEventListener('click',startFireworks);
-    debugBtn.addEventListener('click',showAllLetters);
-    resetBtn.addEventListener('click',resetAnimation);
-}
-
-window.addEventListener('DOMContentLoaded',init);
+$$('form[novalidate]').forEach(form => {
+  const fields = $$('input, textarea', form);
+  fields.forEach(f => f.onblur = () => f.value && check(f));
+  form.onsubmit = e => {
+    e.preventDefault();
+    const bad = fields.filter(f => !check(f));
+    if (bad.length) return bad[0].focus();
+    form.reset();
+    $('[role=status]', form).textContent = 'Thank you. A partner will write to you within two working days.';
+  };
+});
 </script>
-</body>
-</html>
+</body></html>
